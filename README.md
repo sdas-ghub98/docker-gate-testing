@@ -1,41 +1,32 @@
-```markdown
 # 🛡️ CIS-Docker Guard: Automated DevSecOps Compliance Gate
 
 An automated, shift-left security orchestration utility written in Python that intercepts container assembly lifecycles to validate production builds against the **Center for Internet Security (CIS) Docker Benchmark v1.6.0** framework. 
 
 This utility programmatically parses compliance distributions to isolate structural configuration defects—such as insecure user privileges, unhardened execution environments, and microservice leakage vectors—enforcing a strict deployment barrier before images can propagate to remote container registries.
 
----
+
 
 ## 🏗️ Technical Architecture & Workflow
 
+Our pipeline enforces CIS compliance for Docker images before allowing them into the registry. 
 
+### Visual Flowchart
+```mermaid
+flowchart TD
+    A[Insecure Dockerfile] --> B[Local Engine Build]
+    B --> C[Programmatic Scan Invocation<br><i>trivy image --compliance docker-cis</i>]
+    C --> D[JSON Execution Payload]
+    D --> E[cis_gatekeeper.py Engine<br><i>Parses Compliance Spec Arrays</i>]
+    
+    E --> F[Violations Detected]
+    E --> G[Evaluation Passes]
+    
+    F --> F1(• Logs Control IDs<br>• Emits Remediation Guidance<br>• Hard Termination: Exit 1)
+    G --> G1(• Status Code: 0<br>• Registry Release Allowed)
+
+    style F stroke:#ff4c4c,stroke-width:2px
+    style G stroke:#4caf50,stroke-width:2p
 ```
-
-[ Insecure Dockerfile ] ──> [ local Engine Build ]
-│
-▼
-[ Programmatic Scan Invocation ]
-trivy image --compliance docker-cis
-│
-▼
-[ JSON Execution Payload ]
-│
-▼
-[ cis_gatekeeper.py Engine ]
-Parses Compliance Spec Arrays
-│
-┌───────────────────────┴───────────────────────┐
-▼                                               ▼
-[ Violations Detected ]                        [ Evaluation Passes ]
-• Logs Control IDs                             • Status Code: 0
-• Emits Remediation Guidance                   • Registry Release Allowed
-• Hard Termination (Exit 1)
-
-```
-
----
-
 ## ⚡ Core Compliance Gates
 
 The orchestration engine validates metadata properties against specific industry-accepted configuration baselines, explicitly focusing on:
@@ -111,7 +102,3 @@ When evaluating unhardened architectures, the policy enforcement module stops de
 * **Infrastructure Layer:** Docker Engine Core
 * **Compliance Evaluation Frame:** Aqua Security Trivy Engine (`--compliance docker-cis`)
 * **Target Metrics Standard:** CIS Docker Benchmark Specification
-
-```
-
-```
