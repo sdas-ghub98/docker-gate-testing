@@ -56,7 +56,7 @@ newgrp docker
 Clone the repository context and instantiate the local evaluation sandbox:
 
 ```bash
-git clone [https://github.com/YOUR_USERNAME/cis-docker-guard.git](https://github.com/YOUR_USERNAME/cis-docker-guard.git)
+git clone [https://github.com/sdas-ghub98/cis-docker-guard.git](https://github.com/sdas-ghub98/cis-docker-guard.git)
 cd cis-docker-guard
 touch app.py
 
